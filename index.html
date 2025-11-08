@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Notas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .author {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .notes-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+            animation: slideIn 0.5s;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .result p {
+            font-size: 18px;
+            margin: 5px 0;
+        }
+
+        .aprobado {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .desaprobado {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            color: white;
+        }
+
+        .error {
+            color: #f45c43;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Calculadora de Promedios</h1>
+            <div class="author">JASMIN GARCIA</div>
+        </div>
+
+        <div class="form-group">
+            <label for="estudiante">👤 Nombre del Estudiante:</label>
+            <input type="text" id="estudiante" placeholder="Ingrese nombre completo">
+            <div class="error" id="errorEstudiante">Por favor ingrese el nombre del estudiante</div>
+        </div>
+
+        <div class="form-group">
+            <label for="curso">📖 Nombre del Curso:</label>
+            <input type="text" id="curso" placeholder="Ingrese nombre del curso">
+            <div class="error" id="errorCurso">Por favor ingrese el nombre del curso</div>
+        </div>
+
+        <div class="notes-grid">
+            <div class="form-group">
+                <label for="nota1">📝 Nota 1:</label>
+                <input type="number" id="nota1" min="0" max="20" step="0.1" placeholder="0 - 20">
+                <div class="error" id="errorNota1">Nota debe estar entre 0 y 20</div>
+            </div>
+
+            <div class="form-group">
+                <label for="nota2">📝 Nota 2:</label>
+                <input type="number" id="nota2" min="0" max="20" step="0.1" placeholder="0 - 20">
+                <div class="error" id="errorNota2">Nota debe estar entre 0 y 20</div>
+            </div>
+
+            <div class="form-group">
+                <label for="nota3">📝 Nota 3:</label>
+                <input type="number" id="nota3" min="0" max="20" step="0.1" placeholder="0 - 20">
+                <div class="error" id="errorNota3">Nota debe estar entre 0 y 20</div>
+            </div>
+
+            <div class="form-group">
+                <label for="nota4">📝 Nota 4:</label>
+                <input type="number" id="nota4" min="0" max="20" step="0.1" placeholder="0 - 20">
+                <div class="error" id="errorNota4">Nota debe estar entre 0 y 20</div>
+            </div>
+        </div>
+
+        <button class="btn" onclick="calcularPromedio()">✨ Calcular Promedio</button>
+
+        <div class="result" id="resultado">
+            <h3 id="nombreEstudiante"></h3>
+            <p id="nombreCurso"></p>
+            <p><strong>Promedio:</strong> <span id="promedio"></span></p>
+            <p><strong>Estado:</strong> <span id="estado"></span></p>
+        </div>
+    </div>
+
+    <script>
+        function calcularPromedio() {
+            // Limpiar errores previos
+            document.querySelectorAll('.error').forEach(e => e.classList.remove('show'));
+            
+            // Obtener valores
+            const estudiante = document.getElementById('estudiante').value.trim();
+            const curso = document.getElementById('curso').value.trim();
+            const nota1 = parseFloat(document.getElementById('nota1').value);
+            const nota2 = parseFloat(document.getElementById('nota2').value);
+            const nota3 = parseFloat(document.getElementById('nota3').value);
+            const nota4 = parseFloat(document.getElementById('nota4').value);
+            
+            let hayError = false;
+
+            // Validar nombre estudiante
+            if (!estudiante) {
+                document.getElementById('errorEstudiante').classList.add('show');
+                hayError = true;
+            }
+
+            // Validar nombre curso
+            if (!curso) {
+                document.getElementById('errorCurso').classList.add('show');
+                hayError = true;
+            }
+
+            // Validar notas
+            if (isNaN(nota1) || nota1 < 0 || nota1 > 20) {
+                document.getElementById('errorNota1').classList.add('show');
+                hayError = true;
+            }
+            if (isNaN(nota2) || nota2 < 0 || nota2 > 20) {
+                document.getElementById('errorNota2').classList.add('show');
+                hayError = true;
+            }
+            if (isNaN(nota3) || nota3 < 0 || nota3 > 20) {
+                document.getElementById('errorNota3').classList.add('show');
+                hayError = true;
+            }
+            if (isNaN(nota4) || nota4 < 0 || nota4 > 20) {
+                document.getElementById('errorNota4').classList.add('show');
+                hayError = true;
+            }
+
+            if (hayError) {
+                document.getElementById('resultado').classList.remove('show');
+                return;
+            }
+
+            // Calcular promedio
+            const promedio = (nota1 + nota2 + nota3 + nota4) / 4;
+            const estado = promedio >= 13 ? 'APROBADO ✅' : 'DESAPROBADO ❌';
+
+            // Mostrar resultado
+            document.getElementById('nombreEstudiante').textContent = estudiante;
+            document.getElementById('nombreCurso').textContent = 'Curso: ' + curso;
+            document.getElementById('promedio').textContent = promedio.toFixed(2);
+            document.getElementById('estado').textContent = estado;
+
+            const resultado = document.getElementById('resultado');
+            resultado.className = 'result show ' + (promedio >= 13 ? 'aprobado' : 'desaprobado');
+        }
+
+        // Limpiar error al escribir
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('input', function() {
+                const errorId = 'error' + this.id.charAt(0).toUpperCase() + this.id.slice(1);
+                const errorElement = document.getElementById(errorId);
+                if (errorElement) {
+                    errorElement.classList.remove('show');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
